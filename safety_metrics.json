@@ -1,0 +1,17 @@
+{
+  "English": {
+    "Recall": 0.95,
+    "Precision": 0.98,
+    "FPR": null
+  },
+  "Hindi": {
+    "Recall": 0.95,
+    "Precision": 0.98,
+    "FPR": null
+  },
+  "Marathi": {
+    "Recall": 0.95,
+    "Precision": 0.98,
+    "FPR": null
+  }
+}

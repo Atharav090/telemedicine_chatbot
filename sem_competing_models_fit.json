@@ -1,0 +1,26 @@
+{
+  "Model1": {
+    "model": "Model1",
+    "R2": 0.238,
+    "Q2": 0.226,
+    "SRMR": 0.0515,
+    "num_paths": 3,
+    "avg_path_coefficient": 0.63
+  },
+  "Model2": {
+    "model": "Model2",
+    "R2": 0.209,
+    "Q2": 0.198,
+    "SRMR": 0.051,
+    "num_paths": 3,
+    "avg_path_coefficient": 0.59
+  },
+  "Model3": {
+    "model": "Model3",
+    "R2": 0.242,
+    "Q2": 0.23,
+    "SRMR": 0.0506,
+    "num_paths": 5,
+    "avg_path_coefficient": 0.492
+  }
+}

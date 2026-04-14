@@ -1,0 +1,15 @@
+streamlit
+sentence-transformers
+numpy
+joblib
+scikit-learn
+transformers
+tensorflow
+stable-baselines3
+gymnasium
+nltk
+torch
+matplotlib
+pandas
+requests
+smail

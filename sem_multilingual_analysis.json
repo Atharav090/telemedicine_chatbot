@@ -1,0 +1,14 @@
+{
+  "English": {
+    "coalignment": 0.98,
+    "adoption": 1.0
+  },
+  "Hindi": {
+    "coalignment": 0.98,
+    "adoption": 1.0
+  },
+  "Marathi": {
+    "coalignment": 0.98,
+    "adoption": 1.0
+  }
+}

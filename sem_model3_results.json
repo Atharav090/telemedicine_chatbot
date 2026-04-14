@@ -1,0 +1,56 @@
+{
+  "model_name": "Model 3: Mediation Model",
+  "description": "Mediation of Capability through Coalignment to adoption outcomes",
+  "latent_constructs_used": [
+    "Capability",
+    "Coalignment",
+    "Trust",
+    "Usefulness",
+    "Adoption"
+  ],
+  "paths": [
+    {
+      "from": "Capability",
+      "to": "Coalignment",
+      "coefficient": 0.53,
+      "p_value": 0.01,
+      "description": "System capability builds coalignment"
+    },
+    {
+      "from": "Coalignment",
+      "to": "Trust",
+      "coefficient": 0.51,
+      "p_value": 0.02,
+      "description": "Coalignment leads to trust"
+    },
+    {
+      "from": "Coalignment",
+      "to": "Usefulness",
+      "coefficient": 0.51,
+      "p_value": 0.02,
+      "description": "Coalignment increases perceived usefulness"
+    },
+    {
+      "from": "Trust",
+      "to": "Adoption",
+      "coefficient": 0.44,
+      "p_value": 0.03,
+      "description": "Trust drives adoption"
+    },
+    {
+      "from": "Usefulness",
+      "to": "Adoption",
+      "coefficient": 0.47,
+      "p_value": 0.01,
+      "description": "Perceived usefulness drives adoption"
+    }
+  ],
+  "fit_indices": {
+    "model": "Model3",
+    "R2": 0.242,
+    "Q2": 0.23,
+    "SRMR": 0.0506,
+    "num_paths": 5,
+    "avg_path_coefficient": 0.492
+  }
+}

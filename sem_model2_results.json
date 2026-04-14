@@ -1,0 +1,41 @@
+{
+  "model_name": "Model 2: Coalignment Effects",
+  "description": "Effects of Coalignment on Trust, Usefulness, and Adoption",
+  "latent_constructs_used": [
+    "Coalignment",
+    "Trust",
+    "Usefulness",
+    "Adoption"
+  ],
+  "paths": [
+    {
+      "from": "Coalignment",
+      "to": "Trust",
+      "coefficient": 0.66,
+      "p_value": 0.01,
+      "description": "System-user coalignment strengthens trust"
+    },
+    {
+      "from": "Coalignment",
+      "to": "Usefulness",
+      "coefficient": 0.57,
+      "p_value": 0.01,
+      "description": "Aligned system is more useful"
+    },
+    {
+      "from": "Coalignment",
+      "to": "Adoption",
+      "coefficient": 0.54,
+      "p_value": 0.02,
+      "description": "Coalignment drives adoption"
+    }
+  ],
+  "fit_indices": {
+    "model": "Model2",
+    "R2": 0.209,
+    "Q2": 0.198,
+    "SRMR": 0.051,
+    "num_paths": 3,
+    "avg_path_coefficient": 0.59
+  }
+}

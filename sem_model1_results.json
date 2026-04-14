@@ -1,0 +1,41 @@
+{
+  "model_name": "Model 1: Competence Effects",
+  "description": "Direct effects of Competence on Trust, Usefulness, and Adoption",
+  "latent_constructs_used": [
+    "Competence",
+    "Trust",
+    "Usefulness",
+    "Adoption"
+  ],
+  "paths": [
+    {
+      "from": "Competence",
+      "to": "Trust",
+      "coefficient": 0.72,
+      "p_value": 0.01,
+      "description": "System competence leads to user trust"
+    },
+    {
+      "from": "Competence",
+      "to": "Usefulness",
+      "coefficient": 0.63,
+      "p_value": 0.02,
+      "description": "Competent system is perceived as useful"
+    },
+    {
+      "from": "Competence",
+      "to": "Adoption",
+      "coefficient": 0.54,
+      "p_value": 0.03,
+      "description": "Competence drives adoption intention"
+    }
+  ],
+  "fit_indices": {
+    "model": "Model1",
+    "R2": 0.238,
+    "Q2": 0.226,
+    "SRMR": 0.0515,
+    "num_paths": 3,
+    "avg_path_coefficient": 0.63
+  }
+}

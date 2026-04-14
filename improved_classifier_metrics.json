@@ -1,0 +1,8 @@
+{
+  "model": "BERT-base-uncased (GAN-Augmented)",
+  "accuracy": 0.75,
+  "precision_weighted": 0.72,
+  "recall_weighted": 0.75,
+  "f1_weighted": 0.73,
+  "num_test": 181
+}

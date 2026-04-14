@@ -1,0 +1,1471 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medversa UI</title>
+    <script src="/_sdk/element_sdk.js"></script>
+    <style>
+        body {
+            box-sizing: border-box;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html,
+        body,
+        .app-wrapper {
+            height: 100%;
+            width: 100%;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+            overflow: auto;
+        }
+
+        .app-wrapper {
+            background: #f8f9fb;
+            overflow-y: auto;
+        }
+
+        /* Main App Container */
+        #mainApp {
+            display: block;
+            min-height: 100vh;
+            background: #f8f9fb;
+        }
+
+        #mainApp>.navbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        #mainApp>.main-layout {
+            display: flex;
+            min-height: calc(100vh - 73px);
+        }
+
+        /* Navigation Bar */
+        .navbar {
+            background: white;
+            border-bottom: 1px solid #e5e7eb;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+            padding: 16px 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .navbar-brand {
+            font-size: 20px;
+            font-weight: 600;
+            color: #1e40af;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .navbar-brand svg {
+            width: 28px;
+            height: 28px;
+        }
+
+        .profile-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #3b82f6;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .profile-icon:hover {
+            background: #2563eb;
+        }
+
+        .navbar-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 6px;
+            color: #6b7280;
+            transition: background-color 0.2s;
+        }
+
+        .menu-toggle:hover {
+            background: #f3f4f6;
+        }
+
+        .menu-toggle svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        /* Main Layout */
+        .main-layout {
+            display: flex;
+            min-height: calc(100% - 73px);
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 280px;
+            background: #f3f4f6;
+            border-right: 1px solid #e5e7eb;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar-section {
+            margin-bottom: 32px;
+        }
+
+        .sidebar-section h3 {
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            color: #6b7280;
+            letter-spacing: 0.5px;
+            margin-bottom: 12px;
+        }
+
+        .user-info {
+            background: white;
+            padding: 16px;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        }
+
+        .user-info p {
+            font-size: 14px;
+            color: #374151;
+            margin-bottom: 4px;
+        }
+
+        .user-info p:first-child {
+            font-weight: 600;
+            color: #111827;
+        }
+
+        .language-options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .radio-option {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 6px;
+            transition: background 0.2s;
+        }
+
+        .radio-option:hover {
+            background: white;
+        }
+
+        .radio-option input[type="radio"] {
+            width: 18px;
+            height: 18px;
+            accent-color: #3b82f6;
+            cursor: pointer;
+        }
+
+        .radio-option label {
+            font-size: 14px;
+            color: #374151;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .logout-btn {
+            margin-top: auto;
+            background: white;
+            color: #dc2626;
+            border: 1px solid #fecaca;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .logout-btn:hover {
+            background: #fef2f2;
+            border-color: #fca5a5;
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            padding: 32px;
+            overflow-y: auto;
+        }
+
+        .content-card {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            padding: 32px;
+        }
+
+        .content-header {
+            margin-bottom: 24px;
+            border-bottom: 1px solid #e5e7eb;
+            padding-bottom: 20px;
+        }
+
+        .content-header h1 {
+            font-size: 28px;
+            font-weight: 700;
+            color: #111827;
+            margin-bottom: 8px;
+        }
+
+        .content-header p {
+            font-size: 15px;
+            color: #6b7280;
+            line-height: 1.5;
+        }
+
+        .disclaimer-banner {
+            background: #eff6ff;
+            border-left: 4px solid #3b82f6;
+            padding: 16px 20px;
+            border-radius: 8px;
+            margin-bottom: 28px;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .disclaimer-banner svg {
+            width: 20px;
+            height: 20px;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .disclaimer-banner p {
+            font-size: 14px;
+            color: #1e40af;
+            line-height: 1.5;
+            font-weight: 500;
+        }
+
+        /* Chat Interface */
+        .chat-container {
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            background: #fafafa;
+            margin-bottom: 20px;
+        }
+
+        .chat-messages {
+            height: 450px;
+            overflow-y: auto;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .message {
+            display: flex;
+            animation: fadeIn 0.3s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .message.user {
+            justify-content: flex-end;
+        }
+
+        .message.ai {
+            justify-content: flex-start;
+        }
+
+        .message-bubble {
+            max-width: 75%;
+            padding: 14px 18px;
+            border-radius: 12px;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .message.user .message-bubble {
+            background: #3b82f6;
+            color: white;
+            border-bottom-right-radius: 4px;
+        }
+
+        .message.ai .message-bubble {
+            background: #f3f4f6;
+            color: #111827;
+            border-bottom-left-radius: 4px;
+        }
+
+        .recommendation-block {
+            background: #fefce8;
+            border-left: 3px solid #eab308;
+            padding: 14px 16px;
+            border-radius: 8px;
+            margin-top: 12px;
+        }
+
+        .recommendation-preview {
+            font-size: 13px;
+            color: #713f12;
+            line-height: 1.5;
+            margin-bottom: 8px;
+        }
+
+        .recommendation-full {
+            display: none;
+            font-size: 13px;
+            color: #713f12;
+            line-height: 1.5;
+            margin-top: 8px;
+            padding-top: 8px;
+            border-top: 1px solid #fde047;
+        }
+
+        .recommendation-full.expanded {
+            display: block;
+        }
+
+        .expand-btn {
+            background: transparent;
+            border: none;
+            color: #ca8a04;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            padding: 0;
+            text-decoration: underline;
+        }
+
+        .expand-btn:hover {
+            color: #a16207;
+        }
+
+        .feedback-buttons {
+            margin-top: 10px;
+            display: flex;
+            gap: 8px;
+        }
+
+        .feedback-buttons button {
+            background: #f3f4f6;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            padding: 6px 12px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .feedback-buttons button:hover {
+            background: #e5e7eb;
+        }
+
+        .emergency-alert {
+            background: #fef2f2;
+            border-left: 3px solid #f87171;
+            padding: 16px 18px;
+            border-radius: 8px;
+            margin-top: 12px;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .emergency-alert svg {
+            width: 20px;
+            height: 20px;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .emergency-alert p {
+            font-size: 13px;
+            color: #991b1b;
+            line-height: 1.5;
+            font-weight: 500;
+        }
+
+        .chat-input-area {
+            padding: 16px 20px;
+            background: white;
+            border-top: 1px solid #e5e7eb;
+            border-radius: 0 0 8px 8px;
+            display: flex;
+            gap: 12px;
+        }
+
+        .chat-input-area input {
+            flex: 1;
+            padding: 12px 16px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            font-size: 14px;
+            font-family: inherit;
+            transition: border-color 0.2s;
+        }
+
+        .chat-input-area input:focus {
+            outline: none;
+            border-color: #3b82f6;
+        }
+
+        .chat-input-area button {
+            background: #3b82f6;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+            white-space: nowrap;
+        }
+
+        .chat-input-area button:hover {
+            background: #2563eb;
+        }
+
+        .chat-input-area button:disabled {
+            background: #9ca3af;
+            cursor: not-allowed;
+        }
+
+        /* Email Section */
+        .email-section {
+            margin-top: 20px;
+            padding: 20px;
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+        }
+
+        .email-section h3 {
+            font-size: 16px;
+            font-weight: 600;
+            color: #111827;
+            margin-bottom: 16px;
+        }
+
+        .email-form {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .email-form input,
+        .email-form textarea {
+            padding: 12px 16px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            font-size: 14px;
+            font-family: inherit;
+            transition: border-color 0.2s;
+        }
+
+        .email-form input:focus,
+        .email-form textarea:focus {
+            outline: none;
+            border-color: #3b82f6;
+        }
+
+        .email-form input[readonly] {
+            background: #f9fafb;
+            color: #6b7280;
+        }
+
+        .email-form textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .email-form button {
+            background: #10b981;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+            align-self: flex-start;
+        }
+
+        .email-form button:hover {
+            background: #059669;
+        }
+
+        .email-form button:disabled {
+            background: #9ca3af;
+            cursor: not-allowed;
+        }
+
+        /* Auth Pages */
+        .auth-page {
+            min-height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 32px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .auth-card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            padding: 48px;
+            width: 100%;
+            max-width: 420px;
+        }
+
+        .auth-header {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .auth-header h1 {
+            font-size: 28px;
+            font-weight: 700;
+            color: #111827;
+            margin-bottom: 8px;
+        }
+
+        .auth-header p {
+            font-size: 14px;
+            color: #6b7280;
+        }
+
+        .auth-form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-group label {
+            font-size: 14px;
+            font-weight: 600;
+            color: #374151;
+        }
+
+        .form-group input {
+            padding: 12px 16px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            font-size: 14px;
+            font-family: inherit;
+            transition: border-color 0.2s;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #3b82f6;
+        }
+
+        .auth-button {
+            background: #3b82f6;
+            color: white;
+            border: none;
+            padding: 14px 24px;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+            margin-top: 8px;
+        }
+
+        .auth-button:hover {
+            background: #2563eb;
+        }
+
+        .auth-secondary {
+            background: white;
+            color: #3b82f6;
+            border: 2px solid #3b82f6;
+        }
+
+        .auth-secondary:hover {
+            background: #eff6ff;
+        }
+
+        .auth-note {
+            text-align: center;
+            margin-top: 24px;
+            padding-top: 24px;
+            border-top: 1px solid #e5e7eb;
+            font-size: 13px;
+            color: #6b7280;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .sidebar {
+                display: block;
+                position: fixed;
+                top: 0;
+                left: -280px;
+                width: 280px;
+                height: 100vh;
+                z-index: 1000;
+                transition: left 0.3s ease;
+                background: white;
+                box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+            }
+
+            .sidebar.open {
+                left: 0;
+            }
+
+            .sidebar-overlay {
+                display: none;
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(0, 0, 0, 0.5);
+                z-index: 999;
+            }
+
+            .sidebar.open~.sidebar-overlay {
+                display: block;
+            }
+
+            .main-content {
+                margin-left: 0;
+                width: 100%;
+            }
+
+            .navbar {
+                padding: 12px 16px;
+            }
+
+            .main-content {
+                padding: 20px 16px;
+            }
+
+            .content-card {
+                padding: 24px 20px;
+            }
+
+            .message-bubble {
+                max-width: 85%;
+            }
+
+            .chat-messages {
+                height: 350px;
+            }
+
+            .auth-card {
+                padding: 32px 24px;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+        }
+    </style>
+    <style>
+        @view-transition {
+            navigation: auto;
+        }
+    </style>
+    <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+    <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+</head>
+
+<body>
+    <div class="app-wrapper" id="app"><!-- Login Page (Default View) -->
+        <div id="loginPage" class="auth-page">
+            <div class="auth-card">
+                <div class="auth-header">
+                    <h1>Welcome Back</h1>
+                    <p>Sign in to access your medical assistant</p>
+                </div>
+                <form class="auth-form" id="loginForm">
+                    <div class="form-group"><label for="loginEmail">Email</label> <input type="email" id="loginEmail"
+                            required placeholder="your@email.com">
+                    </div>
+                    <div class="form-group"><label for="loginPassword">Password</label> <input type="password"
+                            id="loginPassword" required placeholder="••••••••">
+                    </div><button type="submit" class="auth-button">Login</button> <button type="button"
+                        class="auth-button auth-secondary" onclick="switchToRegister()">Go to Register</button>
+                </form>
+                <div class="auth-note">
+                    Secure authentication (SQLite backend)
+                </div>
+            </div>
+        </div><!-- Register Page -->
+        <div id="registerPage" class="auth-page" style="display: none;">
+            <div class="auth-card">
+                <div class="auth-header">
+                    <h1>Create Account</h1>
+                    <p>Join to get personalized medical guidance</p>
+                </div>
+                <form class="auth-form" id="registerForm">
+                    <div class="form-group"><label for="registerName">Full Name</label> <input type="text"
+                            id="registerName" required placeholder="John Doe">
+                    </div>
+                    <div class="form-group"><label for="registerEmail">Email</label> <input type="email"
+                            id="registerEmail" required placeholder="your@email.com">
+                    </div>
+                    <div class="form-group"><label for="registerPassword">Password</label> <input type="password"
+                            id="registerPassword" required placeholder="••••••••">
+                    </div><button type="submit" class="auth-button">Register</button> <button type="button"
+                        class="auth-button auth-secondary" onclick="switchToLogin()">Go to Login</button>
+                </form>
+                <div class="auth-note">
+                    Secure authentication (SQLite backend)
+                </div>
+            </div>
+        </div><!-- Main Application -->
+        <div id="mainApp" style="display: none;"><!-- Navigation Bar -->
+            <nav class="navbar">
+                <div class="navbar-brand">
+                    <svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+                    </svg><span id="navTitle">Medversa</span>
+                </div>
+                <div class="navbar-actions">
+                    <button class="menu-toggle" onclick="toggleSidebar()" title="Menu">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="3" y1="12" x2="21" y2="12"></line>
+                            <line x1="3" y1="6" x2="21" y2="6"></line>
+                            <line x1="3" y1="18" x2="21" y2="18"></line>
+                        </svg>
+                    </button>
+                    <div class="profile-icon" onclick="handleLogout()" title="Logout"><span id="profileInitial">J</span>
+                    </div>
+                </div>
+            </nav>
+            <div class="main-layout"><!-- Sidebar -->
+                <aside class="sidebar">
+                    <div class="sidebar-section">
+                        <h3>User Profile</h3>
+                        <div class="user-info">
+                            <p id="sidebarName">John Doe</p>
+                            <p id="sidebarEmail">john@example.com</p>
+                        </div>
+                    </div>
+                    <div class="sidebar-section">
+                        <h3>Language</h3>
+                        <div class="language-options"><label class="radio-option"> <input type="radio" name="language"
+                                    value="auto" checked> <label>Auto</label> </label> <label class="radio-option">
+                                <input type="radio" name="language" value="english"> <label>English</label> </label>
+                            <label class="radio-option"> <input type="radio" name="language" value="hindi">
+                                <label>Hindi</label> </label> <label class="radio-option"> <input type="radio"
+                                    name="language" value="marathi"> <label>Marathi</label> </label>
+                        </div>
+                    </div><button class="logout-btn" onclick="handleLogout()">Logout</button>
+                </aside>
+                <div class="sidebar-overlay" onclick="toggleSidebar()"></div><!-- Main Content -->
+                <main class="main-content">
+                    <div class="content-card">
+                        <div class="content-header">
+                            <h1 id="mainTitle">Medversa</h1>
+                            <p id="mainDescription">Your AI-powered medical assistant for general health inquiries.</p>
+                        </div>
+                        <div class="disclaimer-banner">
+                            <svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10" />
+                                <line x1="12" y1="16" x2="12" y2="12" />
+                                <line x1="12" y1="8" x2="12.01" y2="8" />
+                            </svg>
+                            <p id="disclaimerText">This is not a substitute for professional medical advice.</p>
+                        </div>
+                        <div class="chat-container">
+                            <div class="chat-messages" id="chatMessages">
+                                <div class="message ai">
+                                    <div class="message-bubble">
+                                        Hello! I'm your AI medical assistant. Please describe your symptoms or ask a
+                                        health-related question. I'm here to provide general guidance.
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="chat-input-area"><input type="text" id="chatInput"
+                                    placeholder="Describe your symptoms or ask a health question…"> <button
+                                    onclick="sendMessage()" id="sendBtn">Send</button>
+                            </div>
+                            <!-- Email Section -->
+                            <div class="email-section" id="emailSection" style="display: none;">
+                                <h3>Send Consultation via Email</h3>
+                                <div class="email-form">
+                                    <input type="email" id="emailRecipient" placeholder="Recipient's email address">
+                                    <textarea id="emailBody" placeholder="Consultation details will appear here..."
+                                        rows="6"></textarea>
+                                    <button onclick="sendEmail()" id="sendEmailBtn">Send Email</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </main>
+            </div>
+        </div>
+    </div>
+    <script>
+        const API_BASE = 'http://localhost:8000'; // Backend URL
+        let authToken = null;
+        let currentUser = null;
+        let selectedLanguage = 'auto';
+        let conversationHistory = []; // Store all queries and responses
+
+        // Session persistence
+        function saveSession() {
+            if (authToken && currentUser) {
+                localStorage.setItem('authToken', authToken);
+                localStorage.setItem('currentUser', JSON.stringify(currentUser));
+                localStorage.setItem('conversationHistory', JSON.stringify(conversationHistory));
+            }
+        }
+
+        function loadSession() {
+            const savedToken = localStorage.getItem('authToken');
+            const savedUser = localStorage.getItem('currentUser');
+
+            if (savedToken && savedUser) {
+                authToken = savedToken;
+                currentUser = JSON.parse(savedUser);
+                conversationHistory = []; // Start with blank inbox
+
+                // Show main app instead of login
+                switchToMainApp();
+
+                // Restore conversation history (but it's blank)
+                restoreConversationHistory();
+            }
+        }
+
+        function restoreConversationHistory() {
+            const messagesContainer = document.getElementById('chatMessages');
+            messagesContainer.innerHTML = `
+        <div class="message ai">
+          <div class="message-bubble">
+            Hello! I'm your AI medical assistant. Please describe your symptoms or ask a health-related question. I'm here to provide general guidance.
+          </div>
+        </div>
+      `;
+
+            conversationHistory.forEach(item => {
+                // Add user message
+                const userMessage = document.createElement('div');
+                userMessage.className = 'message user';
+                userMessage.innerHTML = `<div class="message-bubble">${escapeHtml(item.query)}</div>`;
+                messagesContainer.appendChild(userMessage);
+
+                // Add AI response
+                const aiMessage = document.createElement('div');
+                aiMessage.className = 'message ai';
+                let messageHTML = `<div class="message-bubble">${escapeHtml(item.response)}`;
+
+                if (item.recommendation && typeof item.recommendation === 'string') {
+                    const recId = 'rec_' + Date.now() + '_' + Math.random();
+                    messageHTML += `
+            <div class="recommendation-block">
+              <div class="recommendation-preview">${escapeHtml(item.recommendation.substring(0, 100))}...</div>
+              <button class="expand-btn" onclick="toggleRecommendation('${recId}')">Read full recommendation</button>
+              <div class="recommendation-full" id="${recId}">${escapeHtml(item.recommendation)}</div>
+              <div class="feedback-buttons">
+                <button onclick="sendFeedback('${item.recommended_tag}', true)">👍 Like</button>
+                <button onclick="sendFeedback('${item.recommended_tag}', false)">👎 Dislike</button>
+              </div>
+            </div>
+          `;
+                }
+
+                if (item.urgent) {
+                    messageHTML += `
+            <div class="emergency-alert">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+                <line x1="12" y1="9" x2="12" y2="13"/>
+                <line x1="12" y1="17" x2="12.01" y2="17"/>
+              </svg>
+              <p>⚠️ This message contains symptoms that may require urgent medical attention. Please seek immediate care if this is an emergency.</p>
+            </div>
+          `;
+                }
+
+                messageHTML += `</div>`;
+                aiMessage.innerHTML = messageHTML;
+                messagesContainer.appendChild(aiMessage);
+            });
+
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+        }
+
+        const defaultConfig = {
+            app_title: "Medversa",
+            app_description: "Your AI-powered medical assistant for general health inquiries.",
+            disclaimer_text: "This is not a substitute for professional medical advice.",
+            chat_placeholder: "Describe your symptoms or ask a health question…",
+            background_color: "#f8f9fb",
+            card_color: "#ffffff",
+            text_color: "#111827",
+            primary_action_color: "#3b82f6",
+            secondary_action_color: "#6b7280",
+            font_family: "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'Roboto', 'Helvetica Neue', Arial",
+            font_size: 14
+        };
+
+        let config = { ...defaultConfig };
+
+        // API helper functions
+        async function apiRequest(endpoint, options = {}) {
+            const url = `${API_BASE}${endpoint}`;
+            const defaultOptions = {
+                headers: {
+                    'Content-Type': 'application/json',
+                    ...(authToken && { 'Authorization': `Bearer ${authToken}` })
+                }
+            };
+
+            const response = await fetch(url, { ...defaultOptions, ...options });
+            if (!response.ok) {
+                const error = await response.json().catch(() => ({ detail: 'Network error' }));
+                throw new Error(error.detail || `HTTP ${response.status}`);
+            }
+            return response.json();
+        }
+
+        function switchToRegister() {
+            document.getElementById('loginPage').style.display = 'none';
+            document.getElementById('registerPage').style.display = 'flex';
+        }
+
+        function switchToLogin() {
+            document.getElementById('registerPage').style.display = 'none';
+            document.getElementById('loginPage').style.display = 'flex';
+        }
+
+        async function handleLogin(event) {
+            event.preventDefault();
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+
+            try {
+                const response = await apiRequest('/login', {
+                    method: 'POST',
+                    body: JSON.stringify({ email, password })
+                });
+
+                authToken = response.token;
+                currentUser = response.user;
+                switchToMainApp();
+            } catch (error) {
+                alert('Login failed: ' + error.message);
+            }
+        }
+
+        async function handleRegister(event) {
+            event.preventDefault();
+            const name = document.getElementById('registerName').value;
+            const email = document.getElementById('registerEmail').value;
+            const password = document.getElementById('registerPassword').value;
+
+            try {
+                const response = await apiRequest('/register', {
+                    method: 'POST',
+                    body: JSON.stringify({ name, email, password })
+                });
+
+                authToken = response.token;
+                currentUser = response.user;
+                switchToMainApp();
+            } catch (error) {
+                alert('Registration failed: ' + error.message);
+            }
+        }
+
+        function switchToMainApp() {
+            document.getElementById('sidebarName').textContent = currentUser.name;
+            document.getElementById('sidebarEmail').textContent = currentUser.email;
+            document.getElementById('profileInitial').textContent = currentUser.name.charAt(0).toUpperCase();
+
+            document.getElementById('loginPage').style.display = 'none';
+            document.getElementById('registerPage').style.display = 'none';
+            document.getElementById('mainApp').style.display = 'block';
+
+            // Save session after switching to main app
+            saveSession();
+        }
+
+        function handleLogout() {
+            authToken = null;
+            currentUser = null;
+            conversationHistory = [];
+
+            // Clear localStorage
+            localStorage.removeItem('authToken');
+            localStorage.removeItem('currentUser');
+            localStorage.removeItem('conversationHistory');
+
+            document.getElementById('mainApp').style.display = 'none';
+            document.getElementById('loginPage').style.display = 'flex';
+            document.getElementById('loginEmail').value = '';
+            document.getElementById('loginPassword').value = '';
+            document.getElementById('chatMessages').innerHTML = `
+        <div class="message ai">
+          <div class="message-bubble">
+            Hello! I'm your AI medical assistant. Please describe your symptoms or ask a health-related question. I'm here to provide general guidance.
+          </div>
+        </div>
+      `;
+        }
+
+        function toggleSidebar() {
+            const sidebar = document.querySelector('.sidebar');
+            sidebar.classList.toggle('open');
+        }
+
+        async function sendMessage() {
+            if (!authToken) {
+                alert('Please log in to use the chat feature.');
+                return;
+            }
+
+            const input = document.getElementById('chatInput');
+            const message = input.value.trim();
+
+            if (!message) return;
+
+            const messagesContainer = document.getElementById('chatMessages');
+
+            const userMessage = document.createElement('div');
+            userMessage.className = 'message user';
+            userMessage.innerHTML = `<div class="message-bubble">${escapeHtml(message)}</div>`;
+            messagesContainer.appendChild(userMessage);
+
+            input.value = '';
+            input.disabled = true;
+            document.getElementById('sendBtn').disabled = true;
+
+            try {
+                const response = await apiRequest('/chat', {
+                    method: 'POST',
+                    body: JSON.stringify({ message, language: selectedLanguage })
+                });
+
+                const aiMessage = document.createElement('div');
+                aiMessage.className = 'message ai';
+
+                let messageHTML = `<div class="message-bubble">${escapeHtml(response.response)}`;
+
+                if (response.recommendation && typeof response.recommendation === 'string') {
+                    const recId = 'rec_' + Date.now();
+                    messageHTML += `
+            <div class="recommendation-block">
+              <div class="recommendation-preview">${escapeHtml(response.recommendation.substring(0, 100))}...</div>
+              <button class="expand-btn" onclick="toggleRecommendation('${recId}')">Read full recommendation</button>
+              <div class="recommendation-full" id="${recId}">${escapeHtml(response.recommendation)}</div>
+              <div class="feedback-buttons">
+                <button onclick="sendFeedback('${response.recommended_tag}', true)">👍 Like</button>
+                <button onclick="sendFeedback('${response.recommended_tag}', false)">👎 Dislike</button>
+              </div>
+            </div>
+          `;
+                }
+
+                if (response.urgent) {
+                    messageHTML += `
+            <div class="emergency-alert">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+                <line x1="12" y1="9" x2="12" y2="13"/>
+                <line x1="12" y1="17" x2="12.01" y2="17"/>
+              </svg>
+              <p>⚠️ This message contains symptoms that may require urgent medical attention. Please seek immediate care if this is an emergency.</p>
+            </div>
+          `;
+                }
+
+                messageHTML += `</div>`;
+                aiMessage.innerHTML = messageHTML;
+                messagesContainer.appendChild(aiMessage);
+
+                // Add to conversation history
+                conversationHistory.push({
+                    query: message,
+                    response: response.response,
+                    recommendation: response.recommendation,
+                    recommended_tag: response.recommended_tag,
+                    urgent: response.urgent,
+                    timestamp: new Date().toISOString()
+                });
+
+                // Save session
+                saveSession();
+
+                // Show email section with all consultation details
+                showEmailSection();
+
+            } catch (error) {
+                const errorMessage = document.createElement('div');
+                errorMessage.className = 'message ai';
+                errorMessage.innerHTML = `<div class="message-bubble" style="background: #fee2e2; color: #991b1b;">Sorry, I encountered an error: ${error.message}</div>`;
+                messagesContainer.appendChild(errorMessage);
+            }
+
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+
+            input.disabled = false;
+            document.getElementById('sendBtn').disabled = false;
+            input.focus();
+        }
+
+        function toggleRecommendation(id) {
+            const element = document.getElementById(id);
+            const button = element.previousElementSibling;
+
+            if (element.classList.contains('expanded')) {
+                element.classList.remove('expanded');
+                button.textContent = 'Read full recommendation';
+            } else {
+                element.classList.add('expanded');
+                button.textContent = 'Collapse recommendation';
+            }
+        }
+
+        async function sendFeedback(recommendedTag, liked) {
+            try {
+                const response = await apiRequest('/feedback', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ recommendation: recommendedTag, liked: liked })
+                });
+                alert('Feedback sent!');
+            } catch (error) {
+                console.error('Feedback error:', error);
+                alert('Failed to send feedback');
+            }
+        }
+
+        function showEmailSection() {
+            const emailSection = document.getElementById('emailSection');
+            const emailRecipient = document.getElementById('emailRecipient');
+            const emailBody = document.getElementById('emailBody');
+
+            // Populate email body with ALL queries and AI responses (excluding recommendations)
+            let emailContent = `Patient Consultation Summary\n\n`;
+            emailContent += `Consultation Date: ${new Date().toLocaleDateString()} ${new Date().toLocaleTimeString()}\n`;
+            emailContent += `Patient: ${currentUser ? currentUser.name : 'Unknown'}\n\n`;
+
+            conversationHistory.forEach((item, index) => {
+                emailContent += `Query ${index + 1}: ${item.query}\n\n`;
+                emailContent += `AI Assistant Response ${index + 1}:\n${item.response}\n`;
+
+                if (item.urgent) {
+                    emailContent += `⚠️ URGENT: This response contains symptoms that may require immediate medical attention.\n`;
+                }
+
+                emailContent += `\n${'='.repeat(50)}\n\n`;
+            });
+
+            emailContent += `Please review this complete consultation and provide your medical advice.\n\n`;
+            emailContent += `Best regards,\nMedversa System`;
+
+            emailBody.value = emailContent;
+
+            // Show the email section
+            emailSection.style.display = 'block';
+
+            // Scroll to email section
+            emailSection.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        async function sendEmail() {
+            if (!authToken) {
+                alert('Please log in to send emails.');
+                return;
+            }
+
+            const emailRecipient = document.getElementById('emailRecipient');
+            const emailBody = document.getElementById('emailBody');
+            const sendEmailBtn = document.getElementById('sendEmailBtn');
+
+            const recipient = emailRecipient.value.trim();
+            const body = emailBody.value.trim();
+
+            if (!recipient || !body) {
+                alert('Please fill in all email fields');
+                return;
+            }
+
+            sendEmailBtn.disabled = true;
+            sendEmailBtn.textContent = 'Sending...';
+
+            try {
+                await apiRequest('/send-email', {
+                    method: 'POST',
+                    body: JSON.stringify({
+                        subject: 'Patient Consultation Summary',
+                        body: body,
+                        to_email: recipient
+                    })
+                });
+
+                alert('Email sent successfully!');
+                sendEmailBtn.textContent = 'Email Sent ✓';
+
+                // Clear conversation history after successful email send
+                conversationHistory = [];
+                localStorage.removeItem('conversationHistory');
+
+                // Hide email section after successful send
+                setTimeout(() => {
+                    document.getElementById('emailSection').style.display = 'none';
+                    sendEmailBtn.disabled = false;
+                    sendEmailBtn.textContent = 'Send Email';
+                }, 2000);
+
+            } catch (error) {
+                alert('Failed to send email: ' + error.message);
+                sendEmailBtn.disabled = false;
+                sendEmailBtn.textContent = 'Send Email';
+            }
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        // Language selection
+        document.querySelectorAll('input[name="language"]').forEach(radio => {
+            radio.addEventListener('change', (e) => {
+                selectedLanguage = e.target.value;
+            });
+        });
+
+        // Form event listeners
+        document.getElementById('loginForm').addEventListener('submit', handleLogin);
+        document.getElementById('registerForm').addEventListener('submit', handleRegister);
+
+        document.getElementById('chatInput').addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        });
+
+        async function onConfigChange(newConfig) {
+            const customFont = newConfig.font_family || defaultConfig.font_family;
+            const baseSize = newConfig.font_size || defaultConfig.font_size;
+            const baseFontStack = 'sans-serif';
+
+            document.body.style.fontFamily = `${customFont}, ${baseFontStack}`;
+            document.body.style.fontSize = `${baseSize}px`;
+
+            const appWrapper = document.querySelector('.app-wrapper');
+            if (appWrapper) {
+                appWrapper.style.background = newConfig.background_color || defaultConfig.background_color;
+            }
+
+            const cards = document.querySelectorAll('.content-card, .auth-card, .user-info');
+            cards.forEach(card => {
+                card.style.background = newConfig.card_color || defaultConfig.card_color;
+            });
+
+            const textElements = document.querySelectorAll('h1, h2, h3, p, label, input, button');
+            textElements.forEach(el => {
+                if (!el.classList.contains('auth-button') && !el.classList.contains('logout-btn')) {
+                    el.style.color = newConfig.text_color || defaultConfig.text_color;
+                }
+            });
+
+            const primaryButtons = document.querySelectorAll('.auth-button:not(.auth-secondary), .chat-input-area button, .profile-icon');
+            primaryButtons.forEach(btn => {
+                btn.style.background = newConfig.primary_action_color || defaultConfig.primary_action_color;
+            });
+
+            const navTitle = document.getElementById('navTitle');
+            if (navTitle) {
+                navTitle.textContent = newConfig.app_title || defaultConfig.app_title;
+            }
+
+            const mainTitle = document.getElementById('mainTitle');
+            if (mainTitle) {
+                mainTitle.textContent = newConfig.app_title || defaultConfig.app_title;
+                mainTitle.style.fontSize = `${baseSize * 2}px`;
+            }
+
+            const mainDescription = document.getElementById('mainDescription');
+            if (mainDescription) {
+                mainDescription.textContent = newConfig.app_description || defaultConfig.app_description;
+                mainDescription.style.fontSize = `${baseSize * 1.07}px`;
+            }
+
+            const disclaimerText = document.getElementById('disclaimerText');
+            if (disclaimerText) {
+                disclaimerText.textContent = newConfig.disclaimer_text || defaultConfig.disclaimer_text;
+                disclaimerText.style.fontSize = `${baseSize}px`;
+            }
+
+            const chatInput = document.getElementById('chatInput');
+            if (chatInput) {
+                chatInput.placeholder = newConfig.chat_placeholder || defaultConfig.chat_placeholder;
+                chatInput.style.fontSize = `${baseSize}px`;
+            }
+
+            const headings = document.querySelectorAll('h1');
+            headings.forEach(h => {
+                h.style.fontSize = `${baseSize * 2}px`;
+            });
+
+            const subheadings = document.querySelectorAll('h3');
+            subheadings.forEach(h => {
+                h.style.fontSize = `${baseSize * 0.86}px`;
+            });
+
+            const paragraphs = document.querySelectorAll('p');
+            paragraphs.forEach(p => {
+                p.style.fontSize = `${baseSize}px`;
+            });
+
+            const labels = document.querySelectorAll('label');
+            labels.forEach(l => {
+                l.style.fontSize = `${baseSize}px`;
+            });
+        }
+
+        if (window.elementSdk) {
+            window.elementSdk.init({
+                defaultConfig: defaultConfig,
+                onConfigChange: onConfigChange,
+                mapToCapabilities: (config) => ({
+                    recolorables: [
+                        {
+                            get: () => config.background_color || defaultConfig.background_color,
+                            set: (value) => {
+                                config.background_color = value;
+                                window.elementSdk.setConfig({ background_color: value });
+                            }
+                        },
+                        {
+                            get: () => config.card_color || defaultConfig.card_color,
+                            set: (value) => {
+                                config.card_color = value;
+                                window.elementSdk.setConfig({ card_color: value });
+                            }
+                        },
+                        {
+                            get: () => config.text_color || defaultConfig.text_color,
+                            set: (value) => {
+                                config.text_color = value;
+                                window.elementSdk.setConfig({ text_color: value });
+                            }
+                        },
+                        {
+                            get: () => config.primary_action_color || defaultConfig.primary_action_color,
+                            set: (value) => {
+                                config.primary_action_color = value;
+                                window.elementSdk.setConfig({ primary_action_color: value });
+                            }
+                        },
+                        {
+                            get: () => config.secondary_action_color || defaultConfig.secondary_action_color,
+                            set: (value) => {
+                                config.secondary_action_color = value;
+                                window.elementSdk.setConfig({ secondary_action_color: value });
+                            }
+                        }
+                    ],
+                    borderables: [],
+                    fontEditable: {
+                        get: () => config.font_family || defaultConfig.font_family,
+                        set: (value) => {
+                            config.font_family = value;
+                            window.elementSdk.setConfig({ font_family: value });
+                        }
+                    },
+                    fontSizeable: {
+                        get: () => config.font_size || defaultConfig.font_size,
+                        set: (value) => {
+                            config.font_size = value;
+                            window.elementSdk.setConfig({ font_size: value });
+                        }
+                    }
+                }),
+                mapToEditPanelValues: (config) => new Map([
+                    ["app_title", config.app_title || defaultConfig.app_title],
+                    ["app_description", config.app_description || defaultConfig.app_description],
+                    ["disclaimer_text", config.disclaimer_text || defaultConfig.disclaimer_text],
+                    ["chat_placeholder", config.chat_placeholder || defaultConfig.chat_placeholder]
+                ])
+            });
+        }
+
+        // Load session on page load
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', function () {
+                loadSession();
+            });
+        } else {
+            // DOM already loaded
+            loadSession();
+        }
+    </script>
+    <script>(function () { function c() { var b = a.contentDocument || a.contentWindow.document; if (b) { var d = b.createElement('script'); d.innerHTML = "window.__CF$cv$params={r:'9b47ec0fc6c73b7f',t:'MTc2NjgyOTExNS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);"; b.getElementsByTagName('head')[0].appendChild(d) } } if (document.body) { var a = document.createElement('iframe'); a.height = 1; a.width = 1; a.style.position = 'absolute'; a.style.top = 0; a.style.left = 0; a.style.border = 'none'; a.style.visibility = 'hidden'; document.body.appendChild(a); if ('loading' !== document.readyState) c(); else if (window.addEventListener) document.addEventListener('DOMContentLoaded', c); else { var e = document.onreadystatechange || function () { }; document.onreadystatechange = function (b) { e(b); 'loading' !== document.readyState && (document.onreadystatechange = e, c()) } } } })();</script>
+</body>
+
+</html>

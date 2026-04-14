@@ -1,0 +1,16 @@
+{
+  "Competence": 0.8625,
+  "Trust": 0.909,
+  "Usefulness": 0.7433,
+  "Adoption": 1.0,
+  "Coalignment": 0.94,
+  "Capability": 0.6122,
+  "metadata": {
+    "competence_indicators": 4,
+    "trust_indicators": 5,
+    "usefulness_indicators": 3,
+    "adoption_indicators": 2,
+    "coalignment_indicators": 7,
+    "capability_indicators": 4
+  }
+}
